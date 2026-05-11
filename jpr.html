@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Paul Rivera | Most Valuable Promotions</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@700&family=Roboto+Condensed:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --black: #000000;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --green: #4CAF50;
+            --red: #E53935;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .nav-links a, .footer-links a, .video-title, .fighter-name {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+        }
+        
+        .btn span {
+            display: inline-block;
+        }
+
+        .view-all-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 3rem auto;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            transition: var(--transition);
+            cursor: pointer;
+            max-width: 200px;
+        }
+
+        .view-all-btn:hover {
+            transform: translateX(5px);
+        }
+        
+        section {
+            padding: 12rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 6rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 25px auto;
+            transition: var(--transition);
+        }
+        
+        /* ===== BANNER STYLES ===== */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--black);
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 10px 0;
+            margin: -0rem 0 0;
+        }
+        
+        .banner {
+            display: flex;
+            white-space: nowrap;
+            animation: scrollBanner 8s linear infinite;
+        }
+        
+        .banner-item {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            height: 60px;
+            margin: 0 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        @keyframes scrollBanner {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--gold);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        header.hidden {
+            transform: translateY(-70px);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .header-logo {
+            height: 120px;
+            filter: brightness(0);
+            margin-right: auto;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--black);
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transition: color 0.3s ease;
+        }
+        
+        header.hidden .nav-links a {
+            color: var(--white);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+        
+        header.hidden .nav-links a:after {
+            background-color: var(--gold);
+        }
+        
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--black);
+            transition: color 0.3s ease;
+        }
+        
+        header.hidden .hamburger {
+            color: var(--white);
+        }
+        
+        /* ===== HERO SLIDER ===== */
+        .fighter-hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 70px;
+            display: flex;
+            background-color: var(--black);
+            justify-content: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            width: 100%;
+            max-width: 1440px;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-left: 4rem;
+            position: relative;
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .hero-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 100%),
+                        linear-gradient(180deg, rgba(212,175,55,0.25) 0%, rgba(0,0,0,0.7) 70%);
+            z-index: 2;
+        }
+        
+        .fighter-hero-image {
+            height: 110%;
+            width: auto;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            transform: translateY(10%);
+        }
+        
+        .hero-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 4rem;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .fighter-name-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .fighter-name-blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            filter: blur(8px);
+            opacity: 0.7;
+            z-index: 1;
+            animation: pulseGlow 2s infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            0% {
+                opacity: 0.5;
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            }
+            100% {
+                opacity: 0.8;
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            }
+        }
+        
+        .fighter-name-clear {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .fighter-name {
+            font-size: 6rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .fighter-nickname {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .fighter-details {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            font-family: 'Roboto Condensed', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .usa-flag {
+            height: 1em;
+            width: auto;
+            vertical-align: middle;
+        }
+        
+        .fighter-record {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-style: italic;
+        }
+        
+        .record-item {
+            display: inline-block;
+            margin-right: 1.5rem;
+        }
+        
+        .record-letter {
+            color: var(--white);
+        }
+        
+        .record-number {
+            color: var(--gold);
+            font-style: italic;
+        }
+        
+        .fighter-stats {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: flex-start;
+        }
+        
+        .social-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover, .social-icon:active {
+            transform: translateY(-3px);
+            opacity: 0.8;
+        }
+        
+        /* ===== FIGHTER BIO SECTION ===== */
+        .fighter-bio {
+            padding: 80px 0;
+            background-color: var(--black);
+            background: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(20,20,20,1) 100%);
+        }
+        
+        .bio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .bio-text-container {
+            flex: 1;
+            padding: 3rem;
+        }
+        
+        .bio-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* Polaroid frame style for desktop */
+        .bio-image {
+            max-width: 90%;
+            height: auto;
+            border: 15px solid white;
+            border-bottom: 60px solid white;
+            box-shadow: var(--gold);
+            position: relative;
+            background: white;
+            padding: 10px;
+            transform: rotate(2deg);
+        }
+        
+        /* Polaroid description text */
+        .polaroid-desc {
+            position: absolute;
+            bottom: 15px;
+            left: -15px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            color: black;
+            font-size: 1.75rem;
+            text-transform: uppercase;	
+            transform: rotate(2deg);
+        }
+        
+        .bio-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-align: left;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .stats-chart-container {
+            display: flex;
+            justify-content: center;
+            margin: 3rem 0;
+            gap: 2rem;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        
+        .chart {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        
+        .chart-percent {
+            font-size: 2.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .chart-percent:after {
+            content: '%';
+        }
+        
+        .chart-label {
+            font-size: 1rem;
+            font-family: 'Roboto Condensed', sans-serif;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+        
+        /* ===== FIGHTER GALLERY ===== */
+        .fighter-gallery {
+            padding: 60px 0 0;
+            background-color: var(--black);
+            overflow: hidden;
+        }
+        
+        .gallery-title {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .gallery-container {
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .gallery-scroll {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px 0;
+        }
+        
+        .gallery-row {
+            display: flex;
+            width: 100%;
+            animation: scrollGallery 35s linear infinite;
+        }
+        
+        .gallery-item {
+            flex: 0 0 auto;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            margin: 2px;
+        }
+        
+        .gallery-item.wide {
+            width: 400px;
+        }
+        
+        .gallery-item.medium {
+            width: 300px;
+        }
+        
+        .gallery-item.narrow {
+            width: 200px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img, 
+        .gallery-item:active .gallery-img {
+            transform: scale(1.05);
+        }
+        
+        @keyframes scrollGallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* ===== FIGHT HISTORY ===== */
+        .fight-history {
+            padding: 80px 0;
+            background-color: var(--black);
+        }
+        
+        .history-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        .fight-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        
+        .fight-table th {
+            background-color: var(--gold);
+            color: var(--black);
+            padding: 1rem;
+            text-align: left;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+        }
+        
+        .fight-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .fight-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .result-W {
+            color: var(--green);
+            font-weight: bold;
+        }
+        
+        .result-L {
+            color: var(--red);
+            font-weight: bold;
+        }
+        
+        .result-VS {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .hidden-fights {
+            display: none;
+        }
+        
+        /* ===== PARTNERS SECTION ===== */
+        .partners-title {
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            padding-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+        }
+        
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .partner-logos img {
+            height: 50px;
+            transition: var(--transition);
+        }
+        
+        /* Specific partner logo styles to maintain original colors */
+        .partner-logos img:not([src="dazn.png"]):not([src="clogo.png"]) {
+            filter: none;
+        }
+        
+        /* DAZN and Celsius logos should be white */
+        .partner-logos img[src="dazn.png"],
+        .partner-logos img[src="clogo.png"] {
+            filter: brightness(0) invert(1);
+        }
+        
+        .partner-logos img:hover,
+        .partner-logos img:active {
+            transform: scale(1.1);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0a0a0a;
+            padding: 6rem 0 3rem;
+            border-top: 1px solid var(--gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .footer-logo {
+            height: 165px;
+            margin-bottom: 0.5rem;
+            filter: brightness(0) invert(1);
+        }
+        
+        .mission-statement {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .footer-links-col-1 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links-col-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .footer-links a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover,
+        .footer-links a:active {
+            color: var(--gold);
+            padding-left: 25px;
+        }
+        
+        .footer-links a:hover:before,
+        .footer-links a:active:before {
+            width: 10px;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info a {
+            color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .contact-info a:hover,
+        .contact-info a:active {
+            text-decoration: underline;
+        }
+        
+        .legal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .legal a {
+            transition: var(--transition);
+        }
+        
+        .legal a:hover,
+        .legal a:active {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            justify-content: flex-start;
+        }
+        
+        .footer-social a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover,
+        .footer-social a:active {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 8rem;
+            right: 3rem;
+            width: 70px;
+            height: 70px;
+            background-color: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover,
+        .scroll-top:active {
+            transform: translateY(-8px) scale(1.1);
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* ===== NUMBER COUNT ANIMATION ===== */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .counting {
+            animation: countUp 0.5s ease-out forwards;
+        }
+        
+        /* ===== TOUCH DEVICE STYLES ===== */
+        @media (hover: none) {
+            .btn:hover {
+                background-color: transparent;
+                color: var(--gold);
+                box-shadow: none;
+            }
+            
+            .btn:active {
+                background-color: var(--gold);
+                color: var(--black);
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+            }
+        }
+        
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 3rem;
+            }
+            
+            section {
+                padding: 10rem 0;
+            }
+            
+            .fighter-name {
+                font-size: 4.5rem;
+            }
+            
+            .fighter-nickname {
+                font-size: 2rem;
+            }
+            
+            .fighter-record {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-image-container {
+                padding-left: 0;
+                justify-content: center;
+                height: 50%;
+            }
+            
+            .fighter-hero-image {
+                height: 100%;
+                width: auto;
+                object-position: center;
+                transform: none;
+            }
+            
+            .hero-info {
+                padding: 2rem;
+                height: 50%;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .bio-container {
+                flex-direction: column;
+            }
+            
+            .bio-image-container {
+                order: -1;
+                margin-bottom: 2rem;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .hero-image-overlay {
+                background: linear-gradient(180deg, rgba(212,175,55,0.25) 0%, rgba(0,0,0,0.7) 70%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1.5rem;
+                height: 60px;
+            }
+            
+            .header-logo {
+                height: 88px;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background-color: var(--gold);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+                margin-bottom: 4rem;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .section-title:after {
+                width: 80px;
+                height: 3px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .fighter-hero {
+                height: 100vh;
+            }
+            
+            .fighter-name {
+                font-size: 3.5rem;
+            }
+            
+            .fighter-nickname {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .fighter-record {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .fighter-details, .fighter-stats {
+                font-size: 1.2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .gallery-title {
+                font-size: 2.8rem;
+            }
+            
+            .bio-text {
+                font-size: 1rem;
+                text-align: left;
+                padding-left: 0;
+                max-width: 100%;
+            }
+            
+            .bio-text:before {
+                display: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .footer-links-col-1,
+            .footer-links-col-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto auto;
+                gap: 1rem;
+            }
+            
+            .footer-links-col-1 a:nth-child(1) { order: 1; }
+            .footer-links-col-1 a:nth-child(2) { order: 3; }
+            .footer-links-col-1 a:nth-child(3) { order: 5; }
+            .footer-links-col-1 a:nth-child(4) { order: 2; }
+            .footer-links-col-2 a:nth-child(1) { order: 4; }
+            .footer-links-col-2 a:nth-child(2) { order: 6; }
+            
+            .footer-links a {
+                padding-left: 0;
+            }
+            
+            .footer-links a:before {
+                display: none;
+            }
+            
+            .footer-links a:hover {
+                padding-left: 0;
+            }
+            
+            .legal {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            
+            section {
+                padding: 8rem 0;
+            }
+            
+            .footer-logo {
+                height: 198px;
+            }
+            
+            .partner-logos {
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+            
+            .partner-logos img {
+                height: 40px;
+            }
+            
+            .bio-image-container {
+                display: none;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+
+            /* Center fight history table on mobile */
+            .fight-history {
+                text-align: center;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .history-container {
+                padding: 0 15px;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .fight-table {
+                width: auto;
+                margin: 0 auto;
+                display: table;
+            }
+
+            /* Enable gallery animation on mobile with touch scrolling */
+            .gallery-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 20px;
+                width: 100%;
+            }
+
+            .gallery-row {
+                animation: scrollGallery 35s linear infinite;
+                flex-wrap: nowrap;
+                width: max-content;
+                padding: 0 10px;
+            }
+
+            .gallery-item {
+                flex: 0 0 auto;
+                height: 150px;
+                width: 200px;
+                margin: 0 5px;
+            }
+
+            .gallery-item.wide,
+            .gallery-item.medium,
+            .gallery-item.narrow {
+                width: 200px;
+            }
+
+            /* Stats chart adjustments for mobile */
+            .stats-chart-container {
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .chart-container {
+                width: 120px;
+                height: 120px;
+                margin: 0;
+            }
+
+            .chart-percent {
+                font-size: 1.8rem;
+            }
+
+            /* Banner positioning */
+            .banner-container {
+                margin-top: -1rem;
+            }
+
+            /* About section spacing */
+            .fighter-bio {
+                padding-top: 4rem;
+            }
+
+            /* Text alignment for about section */
+            .bio-text-container {
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .bio-text {
+                text-align: left;
+                display: inline-block;
+                max-width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            /* Hero section positioning */
+            .hero-info {
+                padding-top: 0;
+                justify-content: flex-start;
+            }
+
+            .fighter-name {
+                margin-top: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-logo {
+                height: 88px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+                text-align: center;
+            }
+            
+            .fighter-hero {
+                height: 100vh;
+                flex-direction: row;
+            }
+            
+            .hero-image-container {
+                flex: 0 0 50%;
+                height: 100%;
+                padding-left: 0;
+                overflow: hidden;
+            }
+            
+            .fighter-hero-image {
+                height: 100%;
+                width: auto;
+                object-position: left;
+                transform: none;
+            }
+            
+            .hero-info {
+                flex: 0 0 50%;
+                padding: 1rem;
+                align-items: center;
+                text-align: center;
+                justify-content: flex-start;
+                padding-top: 0.5rem;
+            }
+            
+            .fighter-name {
+                font-size: 2.5rem;
+                margin-bottom: 0.25rem;
+                margin-top: 0;
+            }
+            
+            .fighter-nickname {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .fighter-record {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .fighter-details, .fighter-stats {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .social-icon {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 6rem 0;
+            }
+            
+            .scroll-top {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 2rem; 
+                right: 2rem;
+            }
+            
+            .partner-logos {
+                gap: 1.5rem;
+            }
+            
+            .partner-logos img {
+                height: 35px;
+            }
+
+            .footer-logo {
+                height: 198px;
+            }
+            
+            .gallery-container {
+                margin-left: -1rem;
+                margin-right: -1rem;
+                width: calc(100% + 2rem);
+            }
+            
+            .gallery-item {
+                width: 150px;
+                height: 150px;
+                margin: 0 5px;
+            }
+            
+            .gallery-item.wide,
+            .gallery-item.medium,
+            .gallery-item.narrow {
+                width: 150px;
+            }
+            
+            .gallery-title {
+                font-size: 2.2rem;
+            }
+            
+            .chart-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .chart-percent {
+                font-size: 1.5rem;
+            }
+            
+            .fight-history {
+                text-align: center;
+                width: 100%;
+                overflow-x: auto;
+            }
+            
+            .fight-table {
+                margin-left: auto;
+                margin-right: auto;
+                width: auto;
+                display: table;
+            }
+
+            /* Hero gradient line fix */
+            .hero-image-overlay {
+                background: linear-gradient(180deg, rgba(212,175,55,0.3) 0%, rgba(0,0,0,0.8) 50%) !important;
+            }
+
+            /* Move social icons under nickname */
+            .social-icons {
+                order: 5;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            /* Two-row gallery layout */
+            .gallery-container {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .gallery-row {
+                width: 100%;
+                animation: scrollGallery 35s linear infinite;
+                display: flex;
+                flex-wrap: nowrap;
+            }
+
+            /* Center all content on mobile */
+            .bio-text-container,
+            .stats-chart-container,
+            .history-container,
+            .gallery-title,
+            .section-title {
+                text-align: center;
+                width: 100%;
+            }
+
+            /* Ensure fight history is properly centered */
+            .fight-table {
+                margin: 0 auto;
+                display: table;
+            }
+
+            /* Center the view more button */
+            #view-more-btn {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            /* Make hero section taller on phone */
+            .fighter-hero {
+                height: 120vh;
+            }
+
+            /* Adjust hero content positioning */
+            .hero-content {
+                height: 100%;
+            }
+
+            /* Make about text wider on phone */
+            .bio-text-container {
+                padding: 0;
+                width: 100%;
+            }
+
+            .bio-text {
+                width: 100%;
+                max-width: none;
+            }
+
+	    .fighter-hero {
+    		height: auto; /* Don't force full viewport height */
+    		min-height: 80vh; /* But ensure reasonable height */
+  	    }
+
+	    .hero-info {
+    		margin-top: -50px; /* Pull up even more on small phones */
+    		padding: 1rem 0.5rem; /* Adjust padding */
+  	    }
+
+	    .fighter-name {
+    		font-size: 2.8rem; /* Slightly larger text */
+    		margin-bottom: 0.5rem;
+	    }
+        }
+
+        /* Performance optimizations to prevent crashing */
+        .gallery-img {
+            will-change: transform;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        /* Reduce animation intensity on mobile */
+        @media (max-width: 768px) {
+            .gallery-row {
+                animation: none;
+            }
+            
+            .banner {
+                animation: none;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <a href="index.html" class="header-logo">
+            <img src="mvplo.png" alt="MVP Logo" class="header-logo">
+        </a>
+        
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="box.html" class="active">Athletes</a>
+            <a href="events.html">Events</a>
+            <a href="news.html">News</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+    
+    <!-- ===== FIGHTER HERO ===== -->
+    <div class="fighter-hero">
+        <div class="hero-content">
+            <div class="hero-image-container">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-overlay"></div>
+                    <img src="rivera.png" alt="Jan Paul Rivera" class="fighter-hero-image">
+                </div>
+            </div>
+            <div class="hero-info">
+                <div class="fighter-name-container">
+                    <div class="fighter-name-blur">
+                        <h1 class="fighter-name">Jan Paul Rivera</h1>
+                    </div>
+                    <h1 class="fighter-name fighter-name-clear">Jan Paul Rivera</h1>
+                </div>
+
+                <p class="fighter-details animate delay-2">Age: 28 | Cleveland, OH <img src="usa.png" alt="USA Flag" class="usa-flag"></p>
+                <div class="fighter-record animate delay-3">
+                    <span class="record-item"><span class="record-letter">W</span> <span class="record-number" id="wins">0</span></span>
+                    <span class="record-item"><span class="record-letter">KO</span> <span class="record-number" id="kos">0</span></span>
+                    <span class="record-item"><span class="record-letter">L</span> <span class="record-number" id="losses">0</span></span>
+                    <span class="record-item"><span class="record-letter">D</span> <span class="record-number" id="draws">0</span></span>
+                </div>
+                <p class="fighter-stats animate delay-3">Stance: Orthodox | Height: 6'1" | Reach: 76"</p>
+                <div class="social-icons animate delay-3">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Moving Banner Between Sections -->
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">ATHLETE</div>
+        </div>
+    </div>
+    
+    <!-- ===== FIGHTER BIO SECTION ===== -->
+    <section class="fighter-bio">
+        <div class="bio-container">
+            <div class="bio-text-container">
+                <div class="stats-chart-container animate">
+                    <div class="chart-container">
+                        <canvas id="winsChart" class="chart" width="200" height="200"></canvas>
+                        <div class="chart-center">
+                            <div class="chart-percent" id="wins-percent">0</div>
+                            <div class="chart-label">WIN RATE</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="kosChart" class="chart" width="200" height="200"></canvas>
+                        <div class="chart-center">
+                            <div class="chart-percent" id="kos-percent">0</div>
+                            <div class="chart-label">KO RATE</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="bio-text animate delay-1">
+                    Jake Paul, known as "The Problem Child," is an American professional boxer, social media personality, and entrepreneur. 
+                    Born on January 17, 1997, in Cleveland, Ohio, Paul first gained fame on the now-defunct video-sharing platform Vine before 
+                    transitioning to YouTube where he amassed millions of followers.
+                </p>
+                
+                <p class="bio-text animate delay-2">
+                    Paul made his professional boxing debut in 2020 and quickly established himself as a serious contender in the cruiserweight division. 
+                    With an impressive record of 11 wins (7 by knockout) and only 1 loss, Paul has become one of the most talked-about figures in combat sports.
+                </p>
+                
+                <p class="bio-text animate delay-3">
+                    Known for his explosive power, athleticism, and relentless work ethic, Paul has dedicated himself to the sport of boxing, training 
+                    with some of the best coaches in the business. His fights consistently draw massive pay-per-view audiences, making him one of the most 
+                    valuable athletes in combat sports today.
+                </p>
+            </div>
+            <div class="bio-image-container animate delay-3">
+                <img src="jpabout.png" alt="Jake Paul" class="bio-image">
+                <div class="polaroid-desc">JAKE PAUL VS MIKE TYSON | NOVEMBER 15, 2024 </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== FIGHT HISTORY ===== -->
+    <section class="fight-history">
+        <div class="history-container">
+            <h2 class="section-title">Fight History</h2>
+            
+            <table class="fight-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Opponent</th>
+                        <th>Venue</th>
+                        <th>Result</th>
+                        <th>Round</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025-06-28</td>
+                        <td>Julio Cesar Chavez Jr</td>
+                        <td>Honda Center, Anaheim</td>
+                        <td class="result-VS">VS</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>2024-11-15</td>
+                        <td>Mike Tyson</td>
+                        <td>AT&T Stadium, Arlington</td>
+                        <td class="result-W">W-UD</td>
+                        <td>8/8</td>
+                    </tr>
+                    <tr>
+                        <td>2024-07-20</td>
+                        <td>Michael Perry</td>
+                        <td>Amalie Arena, Tampa</td>
+                        <td class="result-W">W-TKO</td>
+                        <td>6/8</td>
+                    </tr>
+                    <tr>
+                        <td>2024-03-02</td>
+                        <td>Ryan Bourland</td>
+                        <td>Coliseo Jose Miguel Agrelot, San Juan</td>
+                        <td class="result-W">W-TKO</td>
+                        <td>1/8</td>
+                    </tr>
+                    <tr>
+                        <td>2023-12-15</td>
+                        <td>Andre August</td>
+                        <td>Caribe Royale Orlando, Orlando</td>
+                        <td class="result-W">W-KO</td>
+                        <td>1/8</td>
+                    </tr>
+                </tbody>
+                <tbody class="hidden-fights">
+                    <tr>
+                        <td>2023-08-05</td>
+                        <td>Nate Diaz</td>
+                        <td>American Airlines Center, Dallas</td>
+                        <td class="result-W">W-UD</td>
+                        <td>10/10</td>
+                    </tr>
+                    <tr>
+                        <td>2023-02-26</td>
+                        <td>Tommy Fury</td>
+                        <td>Diriyah Arena, Diriyah</td>
+                        <td class="result-L">L-SD</td>
+                        <td>8/8</td>
+                    </tr>
+                    <tr>
+                        <td>2022-10-29</td>
+                        <td>Anderson Silva</td>
+                        <td>Gila River Arena, Glendale</td>
+                        <td class="result-W">W-UD</td>
+                        <td>8/8</td>
+                    </tr>
+                    <tr>
+                        <td>2021-12-18</td>
+                        <td>Tyron Woodley</td>
+                        <td>Amalie Arena, Tampa</td>
+                        <td class="result-W">W-KO</td>
+                        <td>6/8</td>
+                    </tr>
+                    <tr>
+                        <td>2021-08-29</td>
+                        <td>Tyron Woodley</td>
+                        <td>Rocket Mortgage FieldHouse, Cleveland</td>
+                        <td class="result-W">W-SD</td>
+                        <td>8/8</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="view-all-btn" id="view-more-btn">
+                <span>View More</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== FIGHTER GALLERY ===== -->
+    <section class="fighter-gallery">
+        <div class="container">
+            <h2 class="gallery-title animate">Gallery</h2>
+            
+            <div class="gallery-container">
+                <div class="gallery-row">
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg1.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg2.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg3.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg4.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg5.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg6.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg7.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg8.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg9.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg10.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg11.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg12.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg13.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg14.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg15.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                <div class="gallery-row">
+                    <div class="gallery-item narrow animate">
+                        <img src="jpimg16.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item medium animate">
+                        <img src="jpimg17.png" alt="Jake Paul fight night" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg18.png" alt="Jake Paul victory" class="gallery-img">
+                    </div>
+                    <div class="gallery-item narrow animate">
+                        <img src="jpimg19.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item medium animate">
+                        <img src="jpimg20.png" alt="Jake Paul fight night" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg21.png" alt="Jake Paul victory" class="gallery-img">
+                    </div>
+                    <div class="gallery-item narrow animate">
+                        <img src="jpimg22.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item medium animate">
+                        <img src="jpimg23.png" alt="Jake Paul fight night" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg24.png" alt="Jake Paul victory" class="gallery-img">
+                    </div>
+                    <div class="gallery-item narrow animate">
+                        <img src="jpimg25.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item medium animate">
+                        <img src="jpimg26.png" alt="Jake Paul fight night" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg27.png" alt="Jake Paul victory" class="gallery-img">
+                    </div>
+                    <div class="gallery-item narrow animate">
+                        <img src="jpimg28.png" alt="Jake Paul in training" class="gallery-img">
+                    </div>
+                    <div class="gallery-item medium animate">
+                        <img src="jpimg29.png" alt="Jake Paul fight night" class="gallery-img">
+                    </div>
+                    <div class="gallery-item wide animate">
+                        <img src="jpimg30.png" alt="Jake Paul victory" class="gallery-img">
+                    </div>
+                </div>
+            </div>
+            
+            <a href="box.html" class="view-all-btn">
+                <span>View All Fighters</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col animate">
+                    <img src="mvplo.png" alt="MVP Logo" class="footer-logo">
+                    <p class="mission-statement">
+                        Most Valuable Promotions is committed to empowering fighters with enhanced creative control. 
+                        The organization focuses on strategically identifying, developing, and maximizing the value 
+                        of its events and talent partnerships to ensure optimal returns.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/mostvaluablepromotions/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/MostVpromotions" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@mostvaluablepromotions" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/channel/UCGJlZUB-7b5s1wFynzpYU7Q" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-1">
+                        <a href="index.html" class="animate">Home</a>
+                        <a href="box.html" class="animate delay-1">Athletes</a>
+                        <a href="events.html" class="animate delay-2">Events</a>
+                        <a href="news.html" class="animate delay-3">News</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-2">
+                        <a href="about.html" class="animate">About Us</a>
+                        <a href="contact.html" class="animate delay-1">Contact Us</a>
+                    </div>
+                    
+                    <div class="contact-info" style="margin-top: 2rem;">
+                        <p>For general inquiries:</p>
+                        <p class="animate"><a href="mailto:info@mostvaluablepromotions.com">info@mostvaluablepromotions.com</a></p>
+                        <p class="animate delay-1">For press inquiries:</p>
+                        <p class="animate delay-2"><a href="mailto:pr@mostvaluablepromotions.com">pr@mostvaluablepromotions.com</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Moved Partners Section Here -->
+            <div class="partners-title animate">OUR PARTNERS</div>
+            
+            <div class="partner-logos">
+                <img src="dazn.png" alt="DAZN" class="animate">
+                <img src="nf.png" alt="Netflix" class="animate delay-1">
+                <img src="clogo.png" alt="Celsius" class="animate delay-2">
+                <img src="boxlablogo.png" alt="Boxlab" class="animate delay-3">
+                <img src="crlogo.png" alt="Caribe Royale" class="animate">
+                <img src="etc-logo.png" alt="ETC" class="animate">
+            </div>
+            
+            <div class="legal">
+                <span class="animate">©2025 Most Valuable Promotions. All rights reserved.</span>
+                <div>
+                    <a href="terms.html" class="animate delay-3">Terms & Conditions</a>
+                    <a href="pp.html" class="animate delay-4">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== SCROLL TO TOP ===== -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Scroll to Top Button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+        
+        document.querySelector('.scroll-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fadeInUp');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Count-up animation for record numbers
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                obj.classList.add('counting');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.classList.remove('counting');
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Initialize doughnut charts
+        function initCharts() {
+            const winsCtx = document.getElementById('winsChart').getContext('2d');
+            const kosCtx = document.getElementById('kosChart').getContext('2d');
+            
+            const winsChart = new Chart(winsCtx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [0, 100],
+                        backgroundColor: [
+                            'rgba(212, 175, 55, 0.8)',
+                            'rgba(212, 175, 55, 0.1)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    rotation: 0,
+                    circumference: 360,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+            
+            const kosChart = new Chart(kosCtx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [0, 100],
+                        backgroundColor: [
+                            'rgba(212, 175, 55, 0.8)',
+                            'rgba(212, 175, 55, 0.1)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    rotation: 0,
+                    circumference: 360,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+            
+            return { winsChart, kosChart };
+        }
+        
+        const charts = initCharts();
+        
+        // Animate stats
+        function animateStats() {
+            const winsPercent = document.getElementById('wins-percent');
+            const kosPercent = document.getElementById('kos-percent');
+            
+            let winsValue = 0;
+            let kosValue = 0;
+            const winsTarget = 92; // 11 wins out of 12 fights = 92%
+            const kosTarget = 58; // 7 KOs out of 12 fights = 58%
+            const interval = 20;
+            const increment = 1;
+            
+            const winsInterval = setInterval(() => {
+                winsValue += increment;
+                winsPercent.textContent = winsValue;
+                charts.winsChart.data.datasets[0].data = [winsValue, 100-winsValue];
+                charts.winsChart.update();
+                
+                if (winsValue >= winsTarget) {
+                    clearInterval(winsInterval);
+                }
+            }, interval);
+            
+            const kosInterval = setInterval(() => {
+                kosValue += increment;
+                kosPercent.textContent = kosValue;
+                charts.kosChart.data.datasets[0].data = [kosValue, 100-kosValue];
+                charts.kosChart.update();
+                
+                if (kosValue >= kosTarget) {
+                    clearInterval(kosInterval);
+                }
+            }, interval);
+        }
+        
+        // Only animate when hero section comes into view
+        const heroSection = document.querySelector('.fighter-hero');
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate each number with slight delay between them
+                    setTimeout(() => animateValue('wins', 0, 12, 1000), 500);
+                    setTimeout(() => animateValue('kos', 0, 6, 1000), 1000);
+                    setTimeout(() => animateValue('losses', 0, 0, 500), 1500);
+                    setTimeout(() => animateValue('draws', 0, 0, 100), 2000);
+                    setTimeout(animateStats, 2500);
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        });
+        
+        heroObserver.observe(heroSection);
+        
+        // View More/Less toggle for fight history
+        const viewMoreBtn = document.getElementById('view-more-btn');
+        const hiddenFights = document.querySelector('.hidden-fights');
+        const chevronIcon = viewMoreBtn.querySelector('i');
+        
+        viewMoreBtn.addEventListener('click', function() {
+            if (hiddenFights.style.display === 'none' || !hiddenFights.style.display) {
+                hiddenFights.style.display = 'table-row-group';
+                viewMoreBtn.querySelector('span').textContent = 'View Less';
+                chevronIcon.classList.remove('fa-chevron-down');
+                chevronIcon.classList.add('fa-chevron-up');
+            } else {
+                hiddenFights.style.display = 'none';
+                viewMoreBtn.querySelector('span').textContent = 'View More';
+                chevronIcon.classList.remove('fa-chevron-up');
+                chevronIcon.classList.add('fa-chevron-down');
+            }
+        });
+        
+        // Initialize with fights hidden
+        hiddenFights.style.display = 'none';
+        
+        // Optimized gallery scroll for mobile performance
+        function setupGalleryScroll() {
+            const galleryContainer = document.querySelector('.gallery-container');
+            const galleryRow = document.querySelector('.gallery-row');
+            
+            // Enable touch scrolling on mobile
+            galleryContainer.style.overflowX = 'auto';
+            galleryContainer.style.webkitOverflowScrolling = 'touch';
+            
+            // Duplicate items for infinite scrolling effect
+            const items = galleryRow.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                const clone = item.cloneNode(true);
+                galleryRow.appendChild(clone);
+            });
+        }
+        
+        // Debounce function to prevent excessive resize events
+        function debounce(func, wait) {
+            let timeout;
+            return function() {
+                const context = this, args = arguments;
+                clearTimeout(timeout);
+                timeout = setTimeout(function() {
+                    func.apply(context, args);
+                }, wait);
+            };
+        }
+        
+        const debouncedSetup = debounce(setupGalleryScroll, 100);
+        
+        window.addEventListener('load', debouncedSetup);
+        window.addEventListener('resize', debouncedSetup);
+        
+        // Touch device hover effects
+        document.addEventListener('touchstart', function() {}, true);
+
+        // Performance optimizations
+        window.addEventListener('load', function() {
+            // Disable animations on low-end devices
+            if (navigator.hardwareConcurrency < 4 || navigator.deviceMemory < 4) {
+                const animatedElements = document.querySelectorAll('.animate, .delay-1, .delay-2, .delay-3');
+                animatedElements.forEach(el => {
+                    el.style.animation = 'none';
+                });
+                
+                const charts = document.querySelectorAll('.chart-container');
+                charts.forEach(chart => {
+                    chart.style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

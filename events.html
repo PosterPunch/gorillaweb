@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Most Valuable Promotions</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@700&family=Roboto+Condensed:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --black: #000000;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .nav-links a, .footer-links a, .video-title {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+        
+        .btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 0.5rem 1rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+        }
+        
+        .btn span {
+            display: inline-block;
+        }
+        
+        section {
+            padding: 12rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 6rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-subtitle {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title:after,
+        .section-subtitle:after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 25px auto;
+            transition: var(--transition);
+        }
+
+	/* ===== SUBSECTION HEADERS ===== */
+	.subsection-header {
+	    display: flex;
+	    align-items: center;
+	    margin-bottom: 4rem;
+	}
+
+	.subsection-title {
+	    font-size: 2.2rem;
+	    color: var(--gold);
+	    text-transform: uppercase;
+	    letter-spacing: 2px;
+	    position: relative;
+	    padding-left: 2rem;
+	    margin-right: 2rem;
+	}
+
+	.subsection-title:before {
+	    content: '';
+	    position: absolute;
+	    left: 0;
+	    top: 50%;
+	    transform: translateY(-50%);
+	    width: 8px;
+	    height: 40px;
+	    background-color: var(--gold);
+	}
+	
+	.subsection-line {
+	    flex-grow: 1;
+	    height: 1px;
+	    background-color: rgba(212, 175, 55, 0.3);
+	}
+        
+        /* ===== BANNER STYLES ===== */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--black);
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 10px 0;
+            margin: 2rem 0;
+        }
+        
+        .banner {
+            display: flex;
+            white-space: nowrap;
+            animation: scrollBanner 8s linear infinite;
+        }
+        
+        .banner-item {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        
+        .banner-logo {
+            height: 60px;
+            margin: 0 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        @keyframes scrollBanner {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--gold);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        header.hidden {
+            transform: translateY(-70px);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .header-logo {
+            height: 120px;
+            filter: brightness(0);
+            margin-right: auto;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--black);
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transition: color 0.3s ease;
+        }
+        
+        header.hidden .nav-links a {
+            color: var(--white);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+        
+        header.hidden .nav-links a:after {
+            background-color: var(--gold);
+        }
+        
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--black);
+            transition: color 0.3s ease;
+        }
+        
+        header.hidden .hamburger {
+            color: var(--white);
+        }
+        
+        /* ===== EVENTS SECTION ===== */
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            justify-items: center;
+        }
+        
+        .event-card {
+            position: relative;
+            width: 100%;
+	    aspect-ratio: 4/5;
+            height: auto;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .event-poster {
+	    left: 0;
+	    top: 0;
+	    position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+	    object-position: center top;
+            transition: var(--transition);
+        }
+        
+        .event-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .event-card:hover .event-overlay,
+        .event-card.active .event-overlay {
+            opacity: 1;
+        }
+        
+        .event-main {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        .event-date {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .event-venue {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== UPCOMING EVENTS SECTION ===== */
+        .upcoming-section {
+            padding-top: 15rem;
+        }
+
+        .upcoming-events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            justify-items: center;
+        }
+        
+        /* ===== PARTNERS SECTION ===== */
+        .partners-title {
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            padding-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+        }
+        
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .partner-logos img {
+            height: 50px;
+            transition: var(--transition);
+        }
+        
+        /* Specific partner logo styles to maintain original colors */
+        .partner-logos img:not([src="dazn.png"]):not([src="clogo.png"]) {
+            filter: none;
+        }
+        
+        /* DAZN and Celsius logos should be white */
+        .partner-logos img[src="dazn.png"],
+        .partner-logos img[src="clogo.png"] {
+            filter: brightness(0) invert(1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0a0a0a;
+            padding: 6rem 0 3rem;
+            border-top: 1px solid var(--gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .footer-logo {
+            height: 165px;
+            margin-bottom: 0.5rem;
+            filter: brightness(0) invert(1);
+        }
+        
+        .mission-statement {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .footer-links-col-1 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links-col-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .footer-links a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 25px;
+        }
+        
+        .footer-links a:hover:before {
+            width: 10px;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info a {
+            color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .legal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .legal a {
+            transition: var(--transition);
+        }
+        
+        .legal a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-social a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 8rem;
+            right: 3rem;
+            width: 70px;
+            height: 70px;
+            background-color: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 3rem;
+            }
+            
+            section {
+                padding: 10rem 0;
+            }
+            
+            .social-section,
+            .partners {
+                padding: 8rem 0;
+            }
+            
+            footer {
+                padding: 5rem 0 3rem;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1.5rem;
+                height: 60px;
+            }
+            
+            .header-logo {
+                height: 88px;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background-color: var(--gold);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+                margin-bottom: 4rem;
+            }
+            
+            .section-title:after {
+                width: 80px;
+                height: 3px;
+            }
+            
+            .section-subtitle {
+                font-size: 2rem;
+                margin-bottom: 3rem;
+            }
+            
+            .events-container,
+            .upcoming-events-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.7rem;
+            }
+            
+            .event-card {
+                height: 250px;
+		aspect-ratio: 4/5
+            }
+            
+            .event-overlay {
+                padding: 1.5rem;
+            }
+            
+            .event-main {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .footer-links-col-1,
+            .footer-links-col-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto auto;
+                gap: 1rem;
+            }
+            
+            .footer-links-col-1 a:nth-child(1) { order: 1; }
+            .footer-links-col-1 a:nth-child(2) { order: 3; }
+            .footer-links-col-1 a:nth-child(3) { order: 5; }
+            .footer-links-col-1 a:nth-child(4) { order: 2; }
+            .footer-links-col-2 a:nth-child(1) { order: 4; }
+            .footer-links-col-2 a:nth-child(2) { order: 6; }
+            
+            .footer-links a {
+                padding-left: 0;
+            }
+            
+            .footer-links a:before {
+                display: none;
+            }
+            
+            .footer-links a:hover {
+                padding-left: 0;
+            }
+            
+            .legal {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            
+            section {
+                padding: 8rem 0;
+            }
+            
+            .footer-logo {
+                height: 198px;
+            }
+            
+            .partner-logos {
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+            
+            .partner-logos img {
+                height: 40px;
+            }
+
+
+            .footer-social {
+                justify-content: center;
+            }
+        
+        @media (max-width: 480px) {
+
+
+            .header-logo {
+                height: 88px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+            
+            section {
+                padding: 6rem 0;
+            }
+
+            .subsection-title {
+                font-size: 1.5rem;
+                padding-left: 1rem;
+            }
+            
+            .subsection-title:before {
+                width: 4px;
+                height: 25px;
+            }
+
+            .partner-logos {
+                gap: 1.5rem;
+            }
+            
+            .partner-logos img {
+                height: 35px;
+            }
+
+            .footer-logo {
+                height: 198px;
+            }
+
+            .event-card {
+                height: 200px;
+		aspect-ratio: 4/5
+
+            }
+            
+            .event-overlay {
+                padding: 0.75rem;
+            }
+
+            .event-main {
+                font-size: 1rem;
+            }
+            
+            
+            .scroll-top {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 2rem;
+                right: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <a href="index.html" class="header-logo">
+            <img src="mvplo.png" alt="MVP Logo" class="header-logo">
+        </a>
+        
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="box.html">Athletes</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="news.html">News</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+
+    <!-- ===== MAIN TITLE ===== -->
+    <section class="container" style="padding-top: 15rem;">
+        <h1 class="section-title animate">EVENTS</h1>
+    </section>
+
+
+    <!-- ===== UPCOMING EVENTS SECTION ===== -->
+    <section class="container">
+            <h2 class="subsection-title">Upcoming Events</h2>
+	    <div class="subsection-line"></div>
+            
+            <div class="upcoming-events-container">
+                <!-- Paul vs Chavez -->
+                <div class="event-card animate">
+                    <img src="pc.png" alt="Paul vs Chavez Jr." class="event-poster">
+                    <div class="event-overlay">
+                        <h3 class="event-main">Paul vs Chavez</h3>
+                        <p class="event-date">June 28, 2025</p>
+                        <p class="event-venue">Honda Center • DAZN PPV</p>
+                        <a href="pc.html" class="btn"><span>Event Details</span></a>
+                    </div>
+                </div>
+
+                <!-- Taylor vs Serrano 3 -->
+                <div class="event-card animate">
+                    <img src="ts.png" alt="Taylor vs Serrano 3" class="event-poster">
+                    <div class="event-overlay">
+                        <h3 class="event-main">Taylor vs Serrano 3</h3>
+                        <p class="event-date">July 11, 2025</p>
+                        <p class="event-venue">Madison Square Garden • Netflix</p>
+                        <a href="ts3d.html" class="btn"><span>Event Details</span></a>
+               	    </div>
+                </div>
+                
+                <!-- Prospects 13 -->
+                <div class="event-card animate delay-2">
+                    <img src="p13.png" alt="Prospects 13" class="event-poster">
+                    <div class="event-overlay">
+                        <h3 class="event-main">Ferreira vs Ferreyra</h3>
+                        <p class="event-date">July 20, 2025</p>
+                        <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                        <a href="p13.html" class="btn"><span>Event Details</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Banner Between Sections -->
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+        </div>
+    </div>
+
+    <!-- ===== MVP EVENTS SECTION ===== -->
+    <section class="container">
+            <h2 class="subsection-title">MVP Past Events</h2>
+	    <div class="subsection-line"></div>
+
+        <div class="events-container">
+
+            
+            <!-- Paul vs Tyson -->
+            <div class="event-card animate delay-1">
+                <img src="pt.png" alt="Paul vs Tyson" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Tyson</h3>
+                    <p class="event-date">November 15, 2024</p>
+                    <p class="event-venue">AT&T Stadium • Netflix</p>
+                    <a href="jmd.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Perry -->
+            <div class="event-card animate delay-2">
+                <img src="jm.png" alt="Paul vs Perry" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Perry</h3>
+                    <p class="event-date">July 20, 2024</p>
+                    <p class="event-venue">Amalie Arena • DAZN PPV</p>
+                    <a href="ppd.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Serrano vs Meinke -->
+            <div class="event-card animate delay-3">
+                <img src="an.png" alt="Serrano vs Meinke" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Serrano vs Meinke</h3>
+                    <p class="event-date">March 2, 2024</p>
+                    <p class="event-venue">El Coliseo de Puerto Rico • DAZN</p>
+                    <a href="sm.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Diaz -->
+            <div class="event-card animate">
+                <img src="pd.png" alt="Paul vs Diaz" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Diaz</h3>
+                    <p class="event-date">August 5, 2023</p>
+                    <p class="event-venue">American Airlines Center • DAZN PPV</p>
+                    <a href="pd.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Fury -->
+            <div class="event-card animate delay-1">
+                <img src="jt.png" alt="Paul vs Fury" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Fury</h3>
+                    <p class="event-date">February 26, 2023</p>
+                    <p class="event-venue">Diriyah Arena • ESPN+ PPV</p>
+                    <a href="pf.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Serrano vs Cruz -->
+            <div class="event-card animate delay-2">
+                <img src="ae.png" alt="Serrano vs Cruz" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Serrano vs Cruz</h3>
+                    <p class="event-date">February 4, 2023</p>
+                    <p class="event-venue">The Theater at MSG • DAZN</p>
+                    <a href="ae.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Silva -->
+            <div class="event-card animate delay-3">
+                <img src="ps.png" alt="Paul vs Silva" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Silva</h3>
+                    <p class="event-date">October 29, 2022</p>
+                    <p class="event-venue">Gila River Arena • Showtime PPV</p>
+                    <a href="ps.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+           
+            
+            <!-- Serrano vs Taylor -->
+            <div class="event-card animate delay-1">
+                <img src="st.png" alt="Serrano vs Taylor" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Serrano vs Taylor</h3>
+                    <p class="event-date">April 30, 2022</p>
+                    <p class="event-venue">Madison Square Garden • DAZN</p>
+                    <a href="ts1.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Woodley 2 -->
+            <div class="event-card animate delay-2">
+                <img src="pw2.png" alt="Paul vs Woodley 2" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Woodley 2</h3>
+                    <p class="event-date">December 18, 2021</p>
+                    <p class="event-venue">Amalie Arena • Showtime PPV</p>
+                    <a href="pw2.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Paul vs Woodley -->
+            <div class="event-card animate delay-3">
+                <img src="pw1.png" alt="Paul vs Woodley" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs Woodley</h3>
+                    <p class="event-date">August 29, 2021</p>
+                    <p class="event-venue">Rocket Mortgage Fieldhouse • Showtime PPV</p>
+                    <a href="pw1.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Banner Between Sections -->
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">TAYLOR VS SERRANO 3 • LIVE ON NETFLIX • JULY 11, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+            <div class="banner-item">MOST VALUABLE PROSPECTS 13 • LIVE ON DAZN • JUNE 7, 2025</div>
+            <div class="banner-item"><img src="mvpb.png" alt="MVP Logo" class="banner-logo"></div>
+	    <div class="banner-item">PAUL VS CHAVEZ JR. • LIVE ON DAZN PPV • JUNE 28, 2025</div>
+        </div>
+    </div>
+
+    <!-- ===== MOST VALUABLE PROSPECTS SECTION ===== -->
+    <section class="container">
+            <h2 class="subsection-title">Most Valuable Prospects Past Events</h2>
+	    <div class="subsection-line"></div>
+
+        <div class="events-container">
+
+            <!-- Prospects 12 -->
+            <div class="event-card animate delay-1">
+                <img src="p12.png" alt="Prospects 12" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Pero vs Navarro</h3>
+                    <p class="event-date">May 9, 2025</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p12.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+
+            <!-- Prospects 11 -->
+            <div class="event-card animate">
+                <img src="p11.png" alt="Prospects 11" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Bahdi vs Racaza</h3>
+                    <p class="event-date">March 7, 2025</p>
+                    <p class="event-venue">Great Canadian Resort • DAZN</p>
+                    <a href="p11.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 10 -->
+            <div class="event-card animate delay-1">
+                <img src="p10.png" alt="Prospects 10" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Vargas vs Guerrero</h3>
+                    <p class="event-date">December 13, 2024</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p10.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 9 -->
+            <div class="event-card animate delay-2">
+                <img src="p9.png" alt="Prospects 9" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Rivera vs Beltran</h3>
+                    <p class="event-date">October 11, 2024</p>
+                    <p class="event-venue">Coliseo Roger Mendoza • DAZN</p>
+                    <a href="p9.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 8 -->
+            <div class="event-card animate delay-3">
+                <img src="p8.png" alt="Prospects 8" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Brown vs Bauza</h3>
+                    <p class="event-date">September 6, 2024</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p8.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 7 -->
+            <div class="event-card animate">
+                <img src="p7.png" alt="Prospects 7" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Rivera vs Goodson</h3>
+                    <p class="event-date">July 26, 2024</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p7.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 6 -->
+            <div class="event-card animate delay-1">
+                <img src="p6.png" alt="Prospects 6" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Tellez vs Jackson</h3>
+                    <p class="event-date">April 26, 2024</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p6.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 5 -->
+            <div class="event-card animate delay-2">
+                <img src="p5.png" alt="Prospects 5" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Sylve vs Falcao</h3>
+                    <p class="event-date">February 2, 2024</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p5.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 4 -->
+            <div class="event-card animate delay-3">
+                <img src="p4.png" alt="Prospects 4" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Paul vs August</h3>
+                    <p class="event-date">December 15, 2023</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p4.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 3 -->
+            <div class="event-card animate">
+                <img src="p3.png" alt="Prospects 3" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Serrano vs Ramos</h3>
+                    <p class="event-date">October 27, 2023</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p3.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 2 -->
+            <div class="event-card animate delay-1">
+                <img src="p2.png" alt="Prospects 2" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Bravo vs Madera</h3>
+                    <p class="event-date">August 17, 2023</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p2.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+            
+            <!-- Prospects 1 -->
+            <div class="event-card animate delay-2">
+                <img src="p1.png" alt="Prospects 1" class="event-poster">
+                <div class="event-overlay">
+                    <h3 class="event-main">Sylve vs Kipenga</h3>
+                    <p class="event-date">May 26, 2023</p>
+                    <p class="event-venue">Caribe Royale Orlando • DAZN</p>
+                    <a href="p1.html" class="btn"><span>Event Details</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col animate">
+                    <img src="mvplo.png" alt="MVP Logo" class="footer-logo">
+                    <p class="mission-statement">
+                        Most Valuable Promotions is committed to empowering fighters with enhanced creative control. 
+                        The organization focuses on strategically identifying, developing, and maximizing the value 
+                        of its events and talent partnerships to ensure optimal returns.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/mostvaluablepromotions/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/MostVpromotions" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@mostvaluablepromotions" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/channel/UCGJlZUB-7b5s1wFynzpYU7Q" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-1">
+                        <a href="index.html" class="animate">Home</a>
+                        <a href="box.html" class="animate delay-1">Athletes</a>
+                        <a href="events.html" class="animate delay-2">Events</a>
+                        <a href="news.html" class="animate delay-3">News</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-2">
+                        <a href="about.html" class="animate">About Us</a>
+                        <a href="contact.html" class="animate delay-1">Contact Us</a>
+                    </div>
+                    
+                    <div class="contact-info" style="margin-top: 2rem;">
+                        <p>For general inquiries:</p>
+                        <p class="animate"><a href="mailto:info@mostvaluablepromotions.com">info@mostvaluablepromotions.com</a></p>
+                        <p class="animate delay-1">For press inquiries:</p>
+                        <p class="animate delay-2"><a href="mailto:pr@mostvaluablepromotions.com">pr@mostvaluablepromotions.com</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Moved Partners Section Here -->
+            <div class="partners-title animate">OUR PARTNERS</div>
+            
+            <div class="partner-logos">
+                <img src="dazn.png" alt="DAZN" class="animate">
+                <img src="nf.png" alt="Netflix" class="animate delay-1">
+                <img src="clogo.png" alt="Celsius" class="animate delay-2">
+                <img src="boxlablogo.png" alt="Boxlab" class="animate delay-3">
+                <img src="crlogo.png" alt="Caribe Royale" class="animate">
+                <img src="etc-logo.png" alt="ETC" class="animate">
+            </div>
+            
+            <div class="legal">
+                <span class="animate">©2025 Most Valuable Promotions. All rights reserved.</span>
+                <div>
+                    <a href="terms.html" class="animate delay-3">Terms & Conditions</a>
+                    <a href="pp.html" class="animate delay-4">Privacy Policy</a>
+
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== SCROLL TO TOP ===== -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Scroll to Top Button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+        
+        document.querySelector('.scroll-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fadeInUp');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Touch support for event cards
+        document.querySelectorAll('.event-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.classList.add('active');
+            });
+            
+            card.addEventListener('touchend', function() {
+                this.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

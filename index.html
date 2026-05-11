@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorilla Promotions</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@700&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --black: #000000;
+            --gold: #8a5cf6; /* popping purple */
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .nav-links a, .footer-links a, .video-title, .fighter-name,
+        .countdown-value, .countdown-label, .btn, .view-all-btn, .event-main,
+        .event-date, .event-venue, .event-details-btn, .banner-item, .partners-title,
+        .mission-statement, .legal, .footer-social a, .coming-soon {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h5, .form-title {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            font-weight: 400;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            font-size: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(138, 92, 246, 0.7);
+        }
+        
+        .btn span {
+            display: inline-block;
+        }
+
+        .view-all-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 3rem;
+            font-size: 1.4rem;
+            color: var(--gold);
+            transition: var(--transition);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .view-all-btn:hover {
+            transform: translateX(5px);
+        }
+        
+        section {
+            padding: 12rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 6rem;
+            text-align: center;
+            position: relative;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 25px auto;
+            transition: var(--transition);
+        }
+        
+        /* ===== BANNER STYLES ===== */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--black);
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 10px 0;
+            margin: 2rem 0;
+        }
+        
+        .banner {
+            display: flex;
+            white-space: nowrap;
+            animation: scrollBanner 20s linear infinite;
+        }
+        
+        .banner-item {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .banner-logo {
+            height: 48px;
+            margin: 0 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        @keyframes scrollBanner {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--gold);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        header.hidden {
+            transform: translateY(-70px);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .header-logo {
+            height: 42px;
+            filter: brightness(0);
+            margin-right: auto;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--black);
+            font-size: 1.2rem;
+            position: relative;
+            padding: 5px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transition: color 0.3s ease;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        header.hidden .nav-links a {
+            color: var(--white);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+        
+        header.hidden .nav-links a:after {
+            background-color: var(--gold);
+        }
+        
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--black);
+            transition: color 0.3s ease;
+        }
+        
+        header.hidden .hamburger {
+            color: var(--white);
+        }
+        
+        /* ===== HERO SLIDER ===== */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 250px;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide.gorilla-event {
+            background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0)), url('pchead.png');
+            background-size: 40%;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        
+        .hero-content {
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 90px;
+        }
+        
+        .countdown-value {
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(138, 92, 246, 0.7), 
+                         3px 3px 6px rgba(0, 0, 0, 0.9);
+            line-height: 1;
+            margin-bottom: 8px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--white);
+            opacity: 0.9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        
+        .slider-dot {
+            width: 40px;
+            height: 2px;
+            background-color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background-color: var(--gold);
+        }
+        
+        /* ===== EVENTS SECTION ===== */
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            justify-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .event-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border: 1px solid rgba(138, 92, 246, 0.3);
+            transition: var(--transition);
+            background-color: #111;
+        }
+        
+        .event-card:hover, .event-card.active {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 92, 246, 0.4);
+        }
+        
+        .event-poster {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .event-card:hover .event-poster,
+        .event-card.active .event-poster {
+            transform: scale(1.08);
+        }
+        
+        .event-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .event-card:hover .event-overlay,
+        .event-card.active .event-overlay {
+            opacity: 1;
+        }
+        
+        .event-main {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .event-date {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .event-venue {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .event-details-btn {
+            padding: 12px 30px;
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .event-details-btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        .coming-soon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            font-size: 3rem;
+            color: var(--gold);
+            background: #0a0a0a;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* ===== PARTNERS SECTION ===== */
+        .partners-title {
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            padding-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6rem;
+            padding: 2rem 0;
+        }
+        
+        .partner-logos img {
+            height: 60px;
+            transition: var(--transition);
+            object-fit: contain;
+        }
+        
+        /* DAZN logo */
+        .partner-logos img[src="dazn.png"] {
+            filter: brightness(0) invert(1);
+            height: 70px;
+        }
+        
+        /* That Prize Guy - 2x size (was 90px, now 180px) */
+        .partner-logos img[src="thatprizeguy.png"] {
+            height: 180px;
+        }
+        
+        /* Applied Nutrition */
+        .partner-logos img[src="appliednutritions.png"] {
+            height: 90px;
+        }
+        
+        .partner-logos img:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0a0a0a;
+            padding: 6rem 0 3rem;
+            border-top: 1px solid var(--gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .footer-logo {
+            height: 50px;
+            margin-bottom: 0.5rem;
+            filter: brightness(0) invert(1);
+        }
+        
+        .mission-statement {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .footer-links-col-1 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links-col-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.2rem;
+            position: relative;
+            padding-left: 15px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .footer-links a:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 25px;
+        }
+        
+        .footer-links a:hover:before {
+            width: 10px;
+        }
+        
+        .legal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(138, 92, 246, 0.3);
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        
+        .legal span {
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        
+        .legal a {
+            transition: var(--transition);
+            margin-left: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .legal a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-social a {
+            color: var(--gold);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+        
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 8rem;
+            right: 3rem;
+            width: 70px;
+            height: 70px;
+            background-color: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(138, 92, 246, 0.4);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+        
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 3rem;
+            }
+            
+            section {
+                padding: 10rem 0;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1.5rem;
+                height: 70px;
+            }
+            
+            .header-logo {
+                height: 36px;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero-slide {
+                padding-bottom: 60px;
+            }
+            
+            .hero-slide.gorilla-event {
+                background-size: 100%;
+                background-position: center 40%;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--gold);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .countdown {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+            }
+            
+            .countdown-value {
+                font-size: 3rem;
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+                margin-bottom: 4rem;
+            }
+            
+            .section-title:after {
+                width: 80px;
+                height: 3px;
+            }
+            
+            .events-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .footer-links-col-1,
+            .footer-links-col-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .footer-links a {
+                padding-left: 0;
+            }
+            
+            .footer-links a:before {
+                display: none;
+            }
+            
+            .footer-links a:hover {
+                padding-left: 0;
+            }
+            
+            .legal {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            
+            .legal a {
+                margin: 0 1rem;
+            }
+            
+            section {
+                padding: 8rem 0;
+            }
+            
+            .footer-logo {
+                height: 60px;
+            }
+            
+            .partner-logos {
+                gap: 3rem;
+            }
+            
+            .partner-logos img {
+                height: 50px;
+            }
+            
+            .partner-logos img[src="thatprizeguy.png"] {
+                height: 150px;
+            }
+            
+            .partner-logos img[src="appliednutritions.png"] {
+                height: 70px;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+            
+            .banner-item {
+                font-size: 1.5rem;
+            }
+            
+            .banner-logo {
+                height: 40px;
+            }
+            
+            .coming-soon {
+                font-size: 2.5rem;
+            }
+            
+            .mission-statement {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-logo {
+                height: 30px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero-slide {
+                padding-bottom: 160px;
+            }
+
+            .hero-slide.gorilla-event {
+                background-position: center 40%;
+                background-size: 100%;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 6rem 0;
+            }
+            
+            .scroll-top {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 2rem; 
+                right: 2rem;
+            }
+            
+            .partner-logos {
+                gap: 2rem;
+            }
+            
+            .partner-logos img {
+                height: 40px;
+            }
+            
+            .partner-logos img[src="thatprizeguy.png"] {
+                height: 120px;
+            }
+            
+            .partner-logos img[src="appliednutritions.png"] {
+                height: 60px;
+            }
+
+            .footer-logo {
+                height: 50px;
+            }
+            
+            .banner-item {
+                font-size: 1.2rem;
+            }
+            
+            .banner-logo {
+                height: 32px;
+            }
+            
+            .coming-soon {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .hero-slide {
+                padding-bottom: 50px;
+            }
+            
+            .hero-slide.gorilla-event {
+                background-position: center 40%;
+                background-size: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <a href="index.html" class="header-logo">
+            <img src="gorillalogo.png" alt="Gorilla Promotions Logo" class="header-logo">
+        </a>
+        
+        <nav class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="events.html">Events</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+    
+    <!-- ===== HERO SLIDER (SINGLE EVENT) ===== -->
+    <div class="hero-slider">
+        <!-- Gorilla 2 Event Hero -->
+        <div class="hero-slide gorilla-event active">
+            <div class="hero-content">
+                <div class="countdown animate" id="gorilla-countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="g-days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="g-hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="g-minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="g-seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <a href="https://tinyurl.com/gorillatwotickets" class="btn animate delay-1"><span>PURCHASE TICKETS</span></a>
+            </div>
+        </div>
+        
+        <div class="slider-dots">
+            <div class="slider-dot active" data-slide="0"></div>
+        </div>
+    </div>
+    
+    <!-- BANNER BETWEEN SECTIONS (ONLY ONE) -->
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-item"><img src="gorillalogo.png" alt="Gorilla Logo" class="banner-logo"></div>
+            <div class="banner-item">GORILLA 2 • LIVE ON DAZN • MARCH 22, 2026</div>
+            <div class="banner-item"><img src="gorillalogo.png" alt="Gorilla Logo" class="banner-logo"></div>
+            <div class="banner-item">GORILLA 2 • LIVE ON DAZN • MARCH 22, 2026</div>
+            <div class="banner-item"><img src="gorillalogo.png" alt="Gorilla Logo" class="banner-logo"></div>
+            <div class="banner-item">GORILLA 2 • LIVE ON DAZN • MARCH 22, 2026</div>
+        </div>
+    </div>
+    
+    <!-- ===== GORILLA EVENTS SECTION ===== -->
+    <section class="container">
+        <h2 class="section-title animate">Gorilla Events</h2>
+        
+        <div class="events-container">
+            <!-- Gorilla 2 Event (March 22, 2026) -->
+            <div class="event-card animate">
+                <img src="GORILLA2FULL3.jpg" alt="Gorilla 2" class="event-poster">
+                
+                <div class="event-overlay">
+                    <h3 class="event-main">GORILLA 2</h3>
+                    <p class="event-date">March 22, 2026 • 5pm UK</p>
+                    <p class="event-venue">Bingley Hall • DAZN</p>
+                    <button class="event-details-btn" onclick="window.location.href='https://tinyurl.com/gorillatwotickets';">GET TICKETS</button>
+                </div>
+            </div>
+            
+            <!-- Gorilla 1 Event (January 17) -->
+            <div class="event-card animate delay-1">
+                <img src="gorilla1poster.jpg" alt="Gorilla 1" class="event-poster">
+                
+                <div class="event-overlay">
+                    <h3 class="event-main">GORILLA 1</h3>
+                    <p class="event-date">January 17, 2026</p>
+                    <p class="event-venue">Boxpark Liverpool</p>
+                    <button class="event-details-btn" onclick="window.location.href='https://tinyurl.com/gorillatwotickets';">VIEW DETAILS</button>
+                </div>
+            </div>
+            
+            <!-- Coming Soon Card -->
+            <div class="event-card animate delay-2" style="border-color: rgba(138,92,246,0.2);">
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+        </div>
+
+        <div class="view-all-btn animate delay-3">
+            <a href="events.html">VIEW ALL EVENTS</a>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </section>
+       
+    <!-- ===== VIDEO SECTION (COMMENTED OUT) ===== -->
+    <!--
+    <section class="container">
+        <h2 class="section-title animate">Exclusive Gorilla Promotions Content</h2>
+        <div class="videos-grid">
+            <a href="https://www.youtube.com/watch?v=8LPCCg2PHv4" target="_blank" class="video-card animate">
+                <img src="https://i.ytimg.com/vi/8LPCCg2PHv4/maxresdefault.jpg" alt="The Boxing Lab" class="video-thumbnail">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">The Boxing Lab</h3>
+                    <p class="video-desc">Watch the Latest Episode</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=HZT3kVRy-Ik" target="_blank" class="video-card animate delay-1">
+                <img src="https://i.ytimg.com/vi/HZT3kVRy-Ik/maxresdefault.jpg" alt="Gorilla Uncut" class="video-thumbnail">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Gorilla Uncut</h3>
+                    <p class="video-desc">Behind The Scenes</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    -->
+    
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col animate">
+                    <img src="gorillalogo.png" alt="Gorilla Promotions Logo" class="footer-logo">
+                    <p class="mission-statement">
+                        Gorilla Promotions is dedicated to discovering and developing the next wave of boxing stars. We create high-level events that give hungry fighters the exposure, competition, and platform they need to become headliners.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/gorilla.promotions/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/GorillaPromo_" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@GorillaPromotions2026" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-1">
+                        <a href="index.html" class="animate">Home</a>
+                        <a href="events.html" class="animate delay-1">Events</a>
+                        <a href="about.html" class="animate delay-2">About Us</a>
+                        <a href="contact.html" class="animate delay-3">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <div class="footer-links-col-2">
+                        <!-- Empty column for spacing -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Partners Section with three logos - spaced equally -->
+            <div class="partners-title animate">OUR PARTNERS</div>
+            
+            <div class="partner-logos">
+                <img src="dazn.png" alt="DAZN" class="animate">
+                <img src="thatprizeguy.png" alt="That Prize Guy" class="animate delay-1">
+                <img src="appliednutritions.png" alt="Applied Nutritions" class="animate delay-2">
+            </div>
+            
+            <div class="legal">
+                <span class="animate">©2026 Gorilla Promotions. All rights reserved.</span>
+                <div>
+                    <a href="terms.html" class="animate delay-3">Terms & Conditions</a>
+                    <a href="pp.html" class="animate delay-4">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== SCROLL TO TOP ===== -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Countdown Timer for Gorilla 2 - March 22, 2026, 17:00 UK time (UTC)
+        function updateGorillaCountdown() {
+            const eventDate = new Date('2026-03-22T17:00:00Z').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('g-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('g-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('g-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('g-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateGorillaCountdown, 1000);
+        updateGorillaCountdown();
+        
+        // Scroll to Top Button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+        
+        document.querySelector('.scroll-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Header logo scroll to top
+        document.querySelector('.header-logo').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fadeInUp');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
